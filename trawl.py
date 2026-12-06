@@ -137,6 +137,7 @@ TAGS = [
     ("Law enforcement", r"arrest|charged|indicted|sentenced|takedown|seized|europol|fbi|doj|nca\b"),
     ("Patch", r"patch|update|fixes|security update|advisory"),
     ("Policy", r"regulation|law\b|bill\b|legislation|policy|sanction|guidance"),
+    ("Encryption", r"encrypt(ion|ed)?\b|decrypt|cryptograph|\bcrypto(graphic)? (library|flaw|bug|key)|post-quantum|quantum[- ](safe|resistant|proof)|\bPQC\b|\bML-KEM\b|\bML-DSA\b|\bTLS\b|\bSSL\b|certificate authorit|\bHTTPS certificate|end-to-end|\bE2EE\b|lawful access|key (exchange|management)|\bOpenSSL\b|\bBoringSSL\b|\bLibreSSL\b|\bwolfSSL\b|\bGnuPG\b|\bPGP\b|\bcipher|BitLocker|\bVeraCrypt\b|private key"),
 ]
 CVE_RE = re.compile(r"CVE-\d{4}-\d{4,7}", re.I)
 
