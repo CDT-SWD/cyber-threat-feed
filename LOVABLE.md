@@ -23,7 +23,7 @@ Page sections:
 3. A multi-select vendor filter built from every value in the `vendors` fields, with Check Point, Cato Networks, Fortinet and Palo Alto Networks pinned at the top. It filters the CVE table, the KEV list and the news.
 4. Exploited vulnerabilities (kev) table.
 5. CVE table with search, sort by score / EPSS / newest, and "show more".
-6. News cards with source, time, tags and a link.
+6. News cards with source, time, tags and a link, plus a topic filter built from the `tags` values (Ransomware, Breach, Zero-day, Nation-state, Malware, Phishing, Law enforcement, Patch, Policy, Encryption), and an "Encryption" quick button that shows only stories tagged Encryption.
 7. A world map (choropleth) with two layers: "Attack sources" counting `attacks` by `country`, and "Countries named in the news" counting `news` by `countries`. Clicking a country lists its items. Include this note under the map: "Attack sources are shaded by the country each IP's network is registered in (SANS ISC), not the attacker's location. News countries are names matched in headlines." Do not animate fake attack lines.
 8. Footer listing the sources from `sources`.
 
