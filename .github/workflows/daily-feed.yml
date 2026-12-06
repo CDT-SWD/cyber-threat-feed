@@ -1,0 +1,36 @@
+name: Daily feed
+
+on:
+  schedule:
+    - cron: "41 5 * * *"   # 05:41 UTC = 05:41 UK in winter, 06:41 in summer
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-feed
+  cancel-in-progress: false
+
+jobs:
+  trawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Trawl sources and write the feed
+        run: |
+          PREV=""
+          if [ -f data/news.json ]; then PREV="--prev data/news.json"; fi
+          python3 -I trawl.py --out "$RUNNER_TEMP/out" $PREV --export data
+      - name: Commit the new feed
+        run: |
+          git config user.name "cyber-threat-feed bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Feed update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
