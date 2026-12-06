@@ -17,10 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      # Plain git clone (works for SHA-1 and SHA-256 repositories); the runner's own Python 3 runs the stdlib-only script.
+      - name: Get the repository
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          python3 --version
       - name: Trawl sources and write the feed
         run: |
           PREV=""
