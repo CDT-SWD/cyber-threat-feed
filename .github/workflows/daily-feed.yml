@@ -1,8 +1,14 @@
 name: Daily feed
 
 on:
+  # GitHub can start scheduled runs hours late or skip them, so there are several
+  # back-up times. A back-up run stops at once if today's feed (UTC) is already built.
   schedule:
     - cron: "41 5 * * *"   # 05:41 UTC = 05:41 UK in winter, 06:41 in summer
+    - cron: "17 7 * * *"
+    - cron: "23 9 * * *"
+    - cron: "7 13 * * *"
+    - cron: "47 17 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -24,12 +30,24 @@ jobs:
         run: |
           git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
           python3 --version
+      - name: Skip if today's feed is already built
+        id: fresh
+        run: |
+          today=$(date -u +%Y-%m-%d)
+          built=$(python3 -c "import json;print(json.load(open('data/latest.json'))['generated'][:10])" 2>/dev/null || echo none)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$built" = "$today" ]; then
+            echo "Feed already built today ($built); nothing to do."; echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
       - name: Trawl sources and write the feed
+        if: steps.fresh.outputs.skip != '1'
         run: |
           PREV=""
           if [ -f data/news.json ]; then PREV="--prev data/news.json"; fi
           python3 -I trawl.py --out "$RUNNER_TEMP/out" $PREV --export data
       - name: Commit the new feed
+        if: steps.fresh.outputs.skip != '1'
         run: |
           git config user.name "cyber-threat-feed bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
