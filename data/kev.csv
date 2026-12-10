@@ -1,6 +1,46 @@
 id,added,due,name,vendor,product,score,severity,epss,vendors,ransomware,description,nvd,cisa
+CVE-2026-52910,2026-12-09,2026-12-12,Linux Kernel BPF Reuseport Race Condition Vulnerability,Linux,Kernel,7.8,HIGH,0.00157,Linux,Unknown,"In the Linux kernel, the following vulnerability has been resolved:
+
+bpf: Free reuseport cBPF prog after RCU grace period.
+
+Eulgyu Kim reported the splat below with a repro. [0]
+
+The repro sets up a UDP reuseport group with a cBPF prog and
+replaces it with a new one while another thread is sending
+a UDP packet to the group.
+
+The reuseport prog is freed by sk_reuseport_prog_free().
+bpf_prog_put() is called for ""e""BPF prog to destruct through
+multiple stages while cBPF prog is freed immediately by
+bpf_release_orig_filter() and bpf_prog_free().
+
+If a reuseport prog is detached from the setsockopt() path
+(reuseport_attach_prog() or reuseport_detach_prog()),
+sk_reuseport_prog_free() is called…",https://nvd.nist.gov/vuln/detail/CVE-2026-52910,https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52910
+CVE-2026-23871,2026-12-09,2026-12-23,Meta Platforms WhatsApp Improper Input Validation Vulnerability,Meta Platforms,WhatsApp,3.5,LOW,0.0048,Meta Platforms,Unknown,Incomplete validation of external ad-reply URLs in WhatsApp for Android and WhatsApp Business for Android before 2.26.17.4 could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread. This issue may have been abused in conjunction with specific spam messages.,https://nvd.nist.gov/vuln/detail/CVE-2026-23871,https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-23871
+CVE-2026-142748,2026-12-09,2026-12-12,Microsoft .NET Framework Code Injection Vulnerability,Microsoft,.NET Framework,9.8,CRITICAL,0.09176,Microsoft,Unknown,Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network.,https://nvd.nist.gov/vuln/detail/CVE-2026-142748,https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142748
+CVE-2026-144435,2026-12-09,2026-12-23,F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability,F5,AI Guardrails and Red Team,6.5,MEDIUM,,F5,Unknown,"Description:
+When the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set to the non-default value of True, an authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface may be able to send HTTP requests to services on the local network.
+
+Important: We have learned that this vulnerability has been exploited.
+
+Impact: 
+This vulnerability may allow an authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface to access HTTP services on the local network.",https://nvd.nist.gov/vuln/detail/CVE-2026-144435,https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-144435
+CVE-2026-145717,2026-12-09,2026-12-12,F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability,F5,BIG-IP APM,9.8,CRITICAL,,F5,Unknown,"When BIG-IP APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured, undisclosed requests may lead to remote code execution (RCE). 
+
+Impact:
+An unauthenticated remote attacker can make the Traffic Management Microkernel (TMM) run attacker-supplied code. There is no control plane exposure; this is a data plane issue only.
+
+
+
+
+Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",https://nvd.nist.gov/vuln/detail/CVE-2026-145717,https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145717
+CVE-2026-131530,2026-12-09,2026-12-12,Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability,Cisco,Secure Email Gateway,6.5,MEDIUM,,Cisco,Unknown,"A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.
+
+This vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.
+Note: Cisco has…",https://nvd.nist.gov/vuln/detail/CVE-2026-131530,https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-131530
 CVE-2026-145693,2026-12-07,2026-12-10,Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability,Microsoft,Exchange Server,9.3,CRITICAL,0.03058,Microsoft,Unknown,Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.,https://nvd.nist.gov/vuln/detail/CVE-2026-145693,https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145693
 CVE-2026-80325,2026-12-04,2026-12-07,Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability,Ping Identity,PingIDM,9.9,CRITICAL,0.32436,Ping Identity,Unknown,"Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. New installations of versions 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrading to one of these versions requires a configuration update.",https://nvd.nist.gov/vuln/detail/CVE-2026-80325,https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-80325
 CVE-2026-80326,2026-12-04,2026-12-07,Ping Identity PingIDM Improper Preservation of Permissions Vulnerability,Ping Identity,PingIDM,8.8,HIGH,0.02527,Ping Identity,Unknown,Improper Preservation of Permissions vulnerability in PingIDM allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.,https://nvd.nist.gov/vuln/detail/CVE-2026-80326,https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-80326
-CVE-2026-139934,2026-12-04,2026-12-07,Microsoft Azure API Management Incorrect Authorization Vulnerability,Microsoft,Azure API Management (APIM),9.8,CRITICAL,0.04036,Microsoft,Unknown,Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.,https://nvd.nist.gov/vuln/detail/CVE-2026-139934,https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-139934
-CVE-2026-87887,2026-12-03,2026-12-17,Acronis Acronis Backup Incorrect Authorization Vulnerability,Acronis,Acronis Backup,7.5,HIGH,0.01841,Acronis,Unknown,"Sensitive information disclosure due to improper authorization. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1031, Acronis Backup plugin for cPanel & WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3), Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.",https://nvd.nist.gov/vuln/detail/CVE-2026-87887,https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-87887
+CVE-2026-139934,2026-12-04,2026-12-07,Microsoft Azure API Management Incorrect Authorization Vulnerability,Microsoft,Azure API Management (APIM),9.8,CRITICAL,0.09728,Microsoft,Unknown,Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.,https://nvd.nist.gov/vuln/detail/CVE-2026-139934,https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-139934
+CVE-2026-87887,2026-12-03,2026-12-17,Acronis Acronis Backup Incorrect Authorization Vulnerability,Acronis,Acronis Backup,7.5,HIGH,0.04833,Acronis,Unknown,"Sensitive information disclosure due to improper authorization. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1031, Acronis Backup plugin for cPanel & WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3), Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.",https://nvd.nist.gov/vuln/detail/CVE-2026-87887,https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-87887
