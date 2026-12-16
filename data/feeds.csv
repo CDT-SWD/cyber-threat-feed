@@ -1,16 +1,16 @@
 source,feed,status,items,error,checked
-NVD (CVE API 2.0),https://services.nvd.nist.gov/rest/json/cves/2.0,OK,3077,,2026-12-15T03:33:57Z
-CISA KEV catalog,https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json,OK,11,,2026-12-15T03:33:57Z
-FIRST EPSS,https://api.first.org/data/v1/epss,OK,2881,,2026-12-15T03:33:57Z
-NCSC (UK),https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml,OK,2,,2026-12-15T03:33:57Z
-The Record,https://therecord.media/feed,OK,5,,2026-12-15T03:33:57Z
-Krebs on Security,https://krebsonsecurity.com/feed/,OK,2,,2026-12-15T03:33:57Z
-The Hacker News,https://feeds.feedburner.com/TheHackersNews,OK,50,,2026-12-15T03:33:57Z
-BleepingComputer,https://www.bleepingcomputer.com/feed/,OK,15,,2026-12-15T03:33:57Z
-SecurityWeek,https://www.securityweek.com/feed/,OK,10,,2026-12-15T03:33:57Z
-Dark Reading,https://www.darkreading.com/rss.xml,OK,21,,2026-12-15T03:33:57Z
-SANS ISC,https://isc.sans.edu/rssfeed_full.xml,OK,10,,2026-12-15T03:33:57Z
-Help Net Security,https://www.helpnetsecurity.com/feed/,OK,10,,2026-12-15T03:33:57Z
-CyberScoop,https://cyberscoop.com/feed/,OK,10,,2026-12-15T03:33:57Z
-Microsoft MSRC,https://api.msrc.microsoft.com/update-guide/rss,OK,1561,,2026-12-15T03:33:57Z
-SANS ISC DShield (attack sources),https://isc.sans.edu/api/sources/attacks/100?json,OK,95,,2026-12-15T03:33:57Z
+NVD (CVE API 2.0),https://services.nvd.nist.gov/rest/json/cves/2.0,OK,2046,,2026-12-16T01:30:25Z
+CISA KEV catalog,https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json,OK,13,,2026-12-16T01:30:25Z
+FIRST EPSS,https://api.first.org/data/v1/epss,OK,1782,,2026-12-16T01:30:25Z
+NCSC (UK),https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml,OK,1,,2026-12-16T01:30:25Z
+The Record,https://therecord.media/feed,OK,5,,2026-12-16T01:30:25Z
+Krebs on Security,https://krebsonsecurity.com/feed/,OK,1,,2026-12-16T01:30:25Z
+The Hacker News,https://feeds.feedburner.com/TheHackersNews,OK,50,,2026-12-16T01:30:25Z
+BleepingComputer,https://www.bleepingcomputer.com/feed/,OK,15,,2026-12-16T01:30:25Z
+SecurityWeek,https://www.securityweek.com/feed/,OK,10,,2026-12-16T01:30:25Z
+Dark Reading,https://www.darkreading.com/rss.xml,OK,21,,2026-12-16T01:30:25Z
+SANS ISC,https://isc.sans.edu/rssfeed_full.xml,OK,10,,2026-12-16T01:30:25Z
+Help Net Security,https://www.helpnetsecurity.com/feed/,OK,10,,2026-12-16T01:30:25Z
+CyberScoop,https://cyberscoop.com/feed/,OK,10,,2026-12-16T01:30:25Z
+Microsoft MSRC,https://api.msrc.microsoft.com/update-guide/rss,OK,323,,2026-12-16T01:30:25Z
+SANS ISC DShield (attack sources),https://isc.sans.edu/api/sources/attacks/100?json,OK,96,,2026-12-16T01:30:25Z
